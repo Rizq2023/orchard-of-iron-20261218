@@ -2,9 +2,10 @@
 // The playable game lives in game/index.html (static, no network).
 // This program checks the shipped game really contains what the entry
 // claims, then writes a dossier the judges can read beside screenshots.
-import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { readFileSync, mkdirSync, writeFileSync, cpSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildDossier } from "./vendor/makefun-game.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const html = readFileSync(join(here, "game", "index.html"), "utf8");
@@ -87,3 +88,16 @@ if (readBack !== dossier + "\n") {
 console.log(dossier);
 console.log("dossier written and read back OK: " + outPath);
 if (failed.length) process.exit(1);
+
+// Hand the entry in through the kit's own dossier library, byte for byte:
+// copy game/ and screenshots/ beside the dossier, then let buildDossier
+// write dossier.json from exactly those files with the bounty's caps.
+cpSync(join(here, "game"), join(outDir, "game"), { recursive: true });
+cpSync(join(here, "screenshots"), join(outDir, "screenshots"), { recursive: true });
+writeFileSync(join(outDir, "dossier.json"), buildDossier(outDir, {
+  text_max_bytes: 163840,
+  screenshots: { max: 4, max_bytes: 262144 },
+  game_max_files: 993,
+  game_max_bytes: 50331648,
+}));
+console.log("dossier.json written by buildDossier in " + outDir);

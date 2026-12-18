@@ -1,0 +1,23 @@
+ORCHARD OF IRON — 96 Cards, 4 Suits, 8 Rivals Who Remember Your Suit
+
+A complete original card game for desktop browser, static files, no network.
+Climb 5 floors of a garden that grows weapons. Each round you and the rival
+fill 3 lanes; win 2 lanes and the power difference wounds the loser.
+Suits counter in a wheel: ROOT drinks RAIN, RAIN rusts IRON, IRON cuts
+POLLEN, POLLEN chokes ROOT. Countering grants +3 power; the wrong suit
+costs -2, shown on screen before you commit.
+
+The rival AI remembers every suit you play across the whole climb and
+openly counters your most-played suit, with its memory and intent printed
+on the table. Leaning on one suit is punished, so you rotate, bluff with
+cheap off-suit cards, chase 3-of-a-suit combos (+4), bank Seeds for extra
+energy, ride 12 rotating field effects, and draft 1 of 3 relics (24 in
+the pool) between floors against 8 named rivals with distinct traits.
+
+Content: 96 unique cards (4 suits x 24, 12 ability types, 4 rarities),
+5-floor campaign, draft, combo system, seed economy, field effects,
+title / table / draft / win / loss screens, keyboard (1-5, Q/W/E, Enter)
+and mouse, WebAudio feedback sounds, annotated HUD: objective banner,
+life totals, energy, memory/intent labels, lane power, content footer.
+
+Self-verification: 16/16 checks passed
