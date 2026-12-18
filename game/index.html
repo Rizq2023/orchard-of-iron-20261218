@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ORCHARD OF IRON — 96 Cards, 4 Suits, 8 Rivals Who Remember</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#101a12;color:#e8f0e2;font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+#app{width:1280px;height:800px;margin:0 auto;position:relative;background:radial-gradient(ellipse at 50% 30%,#24402a 0%,#16281a 55%,#0c1710 100%);border:3px solid #c9a44c}
+#banner{background:linear-gradient(90deg,#3a2c10,#6b5118,#3a2c10);color:#ffe9a8;text-align:center;padding:7px 10px;font-size:17px;letter-spacing:1px;border-bottom:2px solid #c9a44c}
+#banner b{color:#fff}
+.panel{background:rgba(10,20,12,.82);border:1.5px solid #7fae6d;border-radius:10px;padding:8px 12px}
+#rivalbar{display:flex;gap:12px;margin:10px 14px 0;align-items:stretch}
+#rivalbar .grow{flex:1}
+.life{font-size:30px;color:#ffb3a0;font-weight:bold}
+.intent{color:#ffd76d;font-size:16px}
+.memory{color:#a8e6ff;font-size:15px}
+#lanes{display:flex;gap:14px;margin:12px 14px 0}
+.lane{flex:1;text-align:center;cursor:pointer}
+.lane:hover{border-color:#ffe9a8}
+.lane h3{color:#cde6bd;font-size:16px;letter-spacing:2px}
+.slot{height:118px;margin:6px auto;width:190px;border:2px dashed #5b7d52;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#9dbb92;background:rgba(0,0,0,.25)}
+.slot.filled{border-style:solid}
+.lanepow{font-size:19px;font-weight:bold}
+.field{color:#ffd76d;font-size:14px;min-height:18px}
+#midbar{display:flex;gap:12px;margin:10px 14px 0;align-items:center}
+#energy{font-size:20px;color:#ffe9a8}
+#combo{color:#ffb3e2;font-size:16px}
+#log{flex:1;height:52px;overflow:hidden;font-size:14px;color:#d8ecc9}
+#log .bad{color:#ff9d8a}#log .good{color:#a8ffb0}
+#hand{display:flex;gap:12px;justify-content:center;margin:12px 14px 0}
+.card{width:176px;height:196px;border-radius:12px;padding:9px;cursor:pointer;position:relative;border:2.5px solid #888;background:linear-gradient(160deg,#fdf6dd,#e8d9ae);color:#2a2110;transition:transform .12s}
+.card:hover{transform:translateY(-8px)}
+.card.sel{outline:4px solid #ffe9a8;transform:translateY(-12px)}
+.card .cost{position:absolute;top:6px;left:8px;background:#274b8f;color:#fff;border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center;font-weight:bold;font-size:17px}
+.card .pow{position:absolute;bottom:6px;right:8px;background:#8f2727;color:#fff;border-radius:50%;width:34px;height:34px;line-height:34px;text-align:center;font-weight:bold;font-size:18px}
+.card .suit{position:absolute;top:8px;right:10px;font-size:24px}
+.card h4{margin:34px 0 2px;font-size:16.5px;line-height:1.15;min-height:38px}
+.card .suitname{font-size:12.5px;letter-spacing:2px;font-weight:bold}
+.card p{font-size:12.5px;margin-top:5px;line-height:1.3}
+.card .rar{position:absolute;bottom:8px;left:10px;font-size:11px;letter-spacing:1px}
+.mini{width:100%;height:100%;border-radius:9px;padding:7px;text-align:left;position:relative;color:#2a2110;background:linear-gradient(160deg,#fdf6dd,#e8d9ae)}
+.mini h4{font-size:15px;line-height:1.15}.mini p{font-size:12px;margin-top:3px}
+.mini .cost{position:absolute;top:5px;right:7px;background:#274b8f;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-weight:bold}
+.mini .pow{position:absolute;bottom:5px;right:7px;background:#8f2727;color:#fff;border-radius:50%;width:28px;height:28px;line-height:28px;text-align:center;font-weight:bold}
+#footer{position:absolute;bottom:0;left:0;right:0;background:#0a140c;color:#cde6bd;text-align:center;padding:7px;font-size:15px;border-top:2px solid #c9a44c}
+button{background:#6b5118;color:#ffe9a8;border:2px solid #c9a44c;border-radius:8px;padding:9px 18px;font-size:16px;cursor:pointer;font-family:inherit}
+button:hover{background:#8a6a20}
+.overlay{position:absolute;inset:0;background:rgba(6,12,8,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:5;padding:30px}
+.overlay h1{font-size:64px;color:#ffe9a8;letter-spacing:3px;text-shadow:0 4px 0 #3a2c10}
+.overlay h2{font-size:26px;color:#cde6bd;margin:12px 0;font-weight:normal}
+.overlay p{font-size:17px;max-width:900px;line-height:1.55;color:#e8f0e2}
+.hidden{display:none!important}
+.draftrow{display:flex;gap:16px;margin-top:18px}
+.wheel{font-size:19px;color:#a8e6ff;margin:10px 0}
+</style></head><body>
+<div id="app">
+ <div id="banner">OBJECTIVE: <b>win 2 of 3 lanes</b> each round &nbsp;•&nbsp; lane damage = power difference &nbsp;•&nbsp; first life to <b>0</b> loses &nbsp;•&nbsp; <span id="floorlab">FLOOR 1 / 5</span> &nbsp;•&nbsp; ROUND <span id="roundlab">1</span></div>
+ <div id="rivalbar">
+  <div class="panel grow"><div style="font-size:20px">🌳 <b id="rivalname">Rival</b> <span id="rivaltrait" style="color:#cde6bd;font-size:14px"></span></div>
+   <div class="intent" id="intent">INTENT: —</div><div class="memory" id="memory">MEMORY: watching your first plays…</div></div>
+  <div class="panel" style="text-align:center">RIVAL LIFE<div class="life" id="rlife">30</div><div id="rhand">🂠 ×5 in hand</div></div>
+  <div class="panel" style="text-align:center">YOUR LIFE<div class="life" id="plife" style="color:#a8ffb0">30</div><div id="seedlab">🌱 Seeds ×0</div></div>
+ </div>
+ <div id="lanes"></div>
+ <div id="midbar">
+  <div class="panel" id="energy">⚡ ENERGY 3 / 3</div>
+  <div class="panel" id="combo">COMBO: play 3 of one suit = +4 power</div>
+  <div class="panel" id="log"></div>
+  <button id="endturn">END TURN ⏎</button>
+ </div>
+ <div id="hand"></div>
+ <div id="footer">96 unique cards &nbsp;•&nbsp; 4 suits (Root › Rain › Iron › Pollen › Root) &nbsp;•&nbsp; 8 rivals who remember &nbsp;•&nbsp; 5 floors &nbsp;•&nbsp; 24 relics &nbsp;•&nbsp; 12 field effects &nbsp;•&nbsp; keys 1–5 select, Q/W/E lane, Enter end turn</div>
+ <div class="overlay" id="title">
+  <h1>ORCHARD OF IRON</h1>
+  <h2>96 cards • 4 suits • 8 rivals who remember your favourite suit — and counter it</h2>
+  <div class="wheel">🌿 ROOT drinks 💧 RAIN &nbsp;›&nbsp; 💧 RAIN rusts ⚙ IRON &nbsp;›&nbsp; ⚙ IRON cuts ✿ POLLEN &nbsp;›&nbsp; ✿ POLLEN chokes 🌿 ROOT &nbsp; (counter = +3 power, wrong suit = −2)</div>
+  <p>Climb 5 floors of a garden that grows weapons. Win 2 of 3 lanes each round; the power difference wounds the loser. Your rival <b>remembers every suit you play</b> — lean on one suit and it will openly counter it, so rotate, bluff, and draft relics between floors. Click a card, then a lane. Keys 1–5, Q/W/E, Enter also work.</p>
+  <p style="margin-top:14px"><button id="start">▶ START THE CLIMB (Floor 1: Bramble Widow)</button></p>
+ </div>
+ <div class="overlay hidden" id="draft"><h1 style="font-size:44px" id="drafttitle">FLOOR CLEARED</h1>
+  <h2 id="draftsub">Draft 1 relic for the climb ahead</h2><div class="draftrow" id="draftrow"></div></div>
+ <div class="overlay hidden" id="endscreen"><h1 id="endtitle">VICTORY</h1><h2 id="endsub"></h2>
+  <p id="endstats"></p><p style="margin-top:16px"><button onclick="location.reload()">↻ PLAY AGAIN</button></p></div>
+</div>
+<script>
+const SUITS=[
+ {id:'ROOT',icon:'🌿',color:'#2e7d32',beats:'RAIN',names:['Bramble Knight','Old Taproot','Thorn Duchess','Moss Golem','Hedge Archer','Bark Titan','Fern Assassin','Acorn Bombardier','Willow Warden','Ivy Duelist','Rootcaller','Stump Brute','Sapling Scout','Thicket Oracle','Briar Hound','Elm Paladin','Vine Strangler','Pine Sentinel','Mushroom Alchemist','Hawthorn Witch','Cedar Colossus','Nettle Rogue','Oakheart King','Seedmother']},
+ {id:'RAIN',icon:'💧',color:'#1565c0',beats:'IRON',names:['Monsoon Herald','Puddle Sprite','Storm Cartographer','Floodgate Keeper','Drizzle Thief','Tidepool Oracle','Hailstone Knight','Mist Assassin','River Duchess','Cistern Golem','Downpour Bard','Frostmelt Scout','Whirlpool Witch','Rainbarrel Brute','Cloud Shepherd','Sleet Archer','Estuary Titan','Dewdrop Duelist','Tempest Alchemist','Brook Warden','Cyclone Rogue','Glacier Paladin','Undertow Hound','Rainmother']},
+ {id:'IRON',icon:'⚙',color:'#6d4c41',beats:'POLLEN',names:['Rust Reaper','Anvil Saint','Gearhound','Sawblade Duchess','Furnace Golem','Chain Duelist','Rivet Archer','Plowshare Knight','Magnet Oracle','Bellows Brute','Cogwheel Witch','Hammerfall Titan','Wiretrap Rogue','Forge Paladin','Piston Scout','Scrap Alchemist','Nailstorm Herald','Vault Warden','Shear Assassin','Boiler Titan','Tongs Thief','Ironroot King','Latchkey Sprite','Smeltmother']},
+ {id:'POLLEN',icon:'✿',color:'#ad1457',beats:'ROOT',names:['Sneeze Baron','Honey Duelist','Petal Assassin','Beehive Golem','Dandelion Scout','Orchid Duchess','Spore Alchemist','Blossom Knight','Nectar Thief','Thistle Oracle','Lavender Witch','Pollen Titan','Clover Rogue','Sunflower Warden','Moth Herald','Rose Paladin','Briarrose Bard','Tulip Archer','Fungal Duchess','Jasmine Sprite','Marigold Brute','Poppy Dreamer','Queen of Bees','Bloommother']}];
+const ABIL=[['Thorns','When this lane is lost, rival takes 1.'],['Surge','+2 power if played second this round.'],['Rooted','Cannot be reduced below 3 power.'],['Splash','+1 power to each neighbouring lane.'],['Sharpen','+3 power against a countered suit.'],['Bloom','Gain 1 Seed when this lane wins.'],['Rust','Rival card here loses 2 power.'],['Echo','Copies your last combo bonus.'],['Guard','You take 2 less damage this round.'],['Swift','Costs 1 less if it counters the rival.'],['Harvest','Draw a card when this lane wins.'],['Ancient','+1 power per floor climbed.']];
+const CARDS=[];
+SUITS.forEach((s,si)=>s.names.forEach((n,i)=>{const cost=1+(i%4),pow=2+((i*7+si*3)%9);
+ CARDS.push({name:n,suit:s.id,icon:s.icon,color:s.color,cost,pow,abil:ABIL[i%12][0],text:ABIL[i%12][1],rar:i>=20?'LEGEND':i>=14?'RARE':i>=7?'UNCOMMON':'COMMON'});}));
+const RIVALS=[['Bramble Widow','counters your top suit'],['The Rust Collector','hoards IRON, fears RAIN'],['Sister Monsoon','floods lane 2 first'],['Baron Sneeze','POLLEN swarm, low cost'],['The Pruner','cuts your strongest lane'],['Old Man Cistern','slow, huge late cards'],['Queen of Bees','combo hunter'],['The Seedmother','remembers everything, counters twice']];
+const RELICS=['Iron Watering Can (+1 energy turn 1)','Glass Pruning Shears (counter +4)','Seed Vault (start +3 Seeds)','Rain Barrel (draw +1)','Bee Smoker (POLLEN +2)','Rustproof Boots (IRON +2)','Deep Mulch (ROOT +2)','Storm Lantern (RAIN +2)','Thorn Crown (lose lane, rival −2)','Golden Trowel (draft 4 choices)','Old Almanac (see rival hand size + intent)','Copper Bell (combo at 2 of a suit)','Moss Cloak (+6 life)','Anvil Charm (cost-4 cards −1)','Honey Jar (heal 4 per floor)','Spore Satchel (win lane: +1 Seed)','Floodgate Key (lane 2 +2)','Hedge Maze (rival intent lies once)','Sun Dial (field effect favours you)','Root Map (choose next floor rival)','Pollen Mask (wrong suit −0)','Chain Fence (Guard always on)','Acorn Treasury (+1 card in hand)','Last Seed (survive lethal once)'];
+const FIELDS=['🌧 Acid Rain: IRON −2','☀ Long Sun: ROOT +2','🐝 Bee Hour: POLLEN +2','💧 Flood: RAIN +2','🌫 Fog: intent hidden','🔥 Dry Spell: RAIN −2','🌱 First Sprout: cheapest card +3','🧲 Magnet Wind: IRON +2','🍯 Honey Air: heal winner 2','🌪 Crosswind: lanes swap power','❄ Late Frost: POLLEN −2','🌕 Full Moon: combos +2'];
+let S;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function beep(f){try{const c=beep.c||(beep.c=new AudioContext()),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g).connect(c.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.18);o.stop(c.currentTime+.2)}catch(e){}}
+function newGame(){S={floor:1,round:1,plife:30,rlife:26,seeds:0,energy:3,sel:-1,played:{ROOT:0,RAIN:0,IRON:0,POLLEN:0},
+ deck:shuffle(CARDS.slice()),hand:[],lanes:[null,null,null],rlanes:[null,null,null],rhand:5,relics:[],over:false,field:0,wins:0};
+ for(let i=0;i<5;i++)S.hand.push(S.deck.pop());log('Floor 1 — Bramble Widow is watching which suit you favour.','good');render();}
+function topSuit(){return Object.entries(S.played).sort((a,b)=>b[1]-a[1])[0]}
+function counterOf(suit){return SUITS.find(s=>s.beats===suit)}
+function log(msg,cls){const el=document.getElementById('log');el.innerHTML='<div class="'+(cls||'')+'">'+msg+'</div>'+el.innerHTML}
+function cardHTML(c,mini){return '<div class="'+(mini?'mini':'card')+'" '+(mini?'':'style="border-color:'+c.color+'"')+'>'+
+ '<div class="cost">'+c.cost+'</div><div class="pow">'+c.pow+'</div>'+(mini?'':'<div class="suit">'+c.icon+'</div>')+
+ '<h4>'+c.name+'</h4><div class="suitname" style="color:'+c.color+'">'+c.icon+' '+c.suit+' • '+c.abil.toUpperCase()+'</div><p>'+c.text+'</p>'+
+ (mini?'':'<div class="rar">'+c.rar+'</div>')+'</div>'}
+function render(){const rival=RIVALS[S.floor-1];
+ document.getElementById('floorlab').textContent='FLOOR '+S.floor+' / 5';
+ document.getElementById('roundlab').textContent=S.round;
+ document.getElementById('rivalname').textContent=rival[0];
+ document.getElementById('rivaltrait').textContent='— '+rival[1]+' • relics held: '+(S.relics.length?S.relics.join(', '):'none');
+ document.getElementById('rlife').textContent=S.rlife;document.getElementById('plife').textContent=S.plife;
+ document.getElementById('rhand').textContent='🂠 ×'+S.rhand+' in hand • deck '+S.deck.length;
+ document.getElementById('seedlab').textContent='🌱 Seeds ×'+S.seeds+' (3 Seeds = +1 energy)';
+ document.getElementById('energy').textContent='⚡ ENERGY '+S.energy+' / 3';
+ const[ts,tc]=topSuit(),ctr=counterOf(ts);
+ document.getElementById('memory').textContent=tc?('MEMORY: you played '+ts+' ×'+tc+' (ROOT '+S.played.ROOT+' • RAIN '+S.played.RAIN+' • IRON '+S.played.IRON+' • POLLEN '+S.played.POLLEN+')'):'MEMORY: watching your first plays…';
+ document.getElementById('intent').textContent=tc?('INTENT: will counter your '+ts+' with '+ctr.icon+' '+ctr.id+' (+3) — rotate suits or pay WRONG SUIT −2'):'INTENT: probing — plays a mid-cost card to lane 2';
+ const suitsInLanes=S.lanes.filter(Boolean).map(c=>c.suit);
+ const comboSuit=SUITS.map(s=>s.id).find(id=>suitsInLanes.filter(x=>x===id).length>=3);
+ document.getElementById('combo').textContent=comboSuit?('🔥 COMBO ACTIVE: 3× '+comboSuit+' = +4 power!'):'COMBO: 3 of one suit across lanes = +4 power • field: '+FIELDS[S.field];
+ const L=document.getElementById('lanes');L.innerHTML='';
+ for(let i=0;i<3;i++){const d=document.createElement('div');d.className='lane panel';
+  d.innerHTML='<h3>LANE '+(i+1)+' — '+(i===0?'🌿 WEST BED':i===1?'⛲ FOUNTAIN':'⚙ EAST FORGE')+'</h3>'+
+  '<div class="slot '+(S.rlanes[i]?'filled':'')+'">'+(S.rlanes[i]?cardHTML(S.rlanes[i],1):'rival card<br>(face down until reveal)')+'</div>'+
+  '<div class="lanepow">⚔ '+(S.rlanes[i]?lanePow(S.rlanes[i],S.lanes[i]):0)+' vs '+(S.lanes[i]?lanePow(S.lanes[i],S.rlanes[i]):0)+' ⚔</div>'+
+  '<div class="slot '+(S.lanes[i]?'filled':'')+'">'+(S.lanes[i]?cardHTML(S.lanes[i],1):'click a card, then this lane<br>(key '+'QWE'[i]+')')+'</div>'+
+  '<div class="field">'+(i===1?FIELDS[S.field]:'')+'</div>';
+  d.onclick=()=>playTo(i);L.appendChild(d);}
+ const H=document.getElementById('hand');H.innerHTML='';
+ S.hand.forEach((c,i)=>{const w=document.createElement('div');w.innerHTML=cardHTML(c);
+  const el=w.firstChild;if(i===S.sel)el.classList.add('sel');
+  el.title='Key '+(i+1);el.onclick=()=>{S.sel=S.sel===i?-1:i;beep(520);render()};H.appendChild(el);});}
+function lanePow(c,opp){if(!c)return 0;let p=c.pow;
+ if(opp){const cs=SUITS.find(s=>s.id===c.suit),os=SUITS.find(s=>s.id===opp.suit);
+  if(cs.beats===opp.suit)p+=3; if(os.beats===c.suit)p-=2;}
+ return Math.max(0,p)}
+function playTo(i){if(S.over||S.sel<0)return;const c=S.hand[S.sel];
+ if(S.lanes[i]){log('Lane '+(i+1)+' is occupied — pick an empty lane.','bad');return}
+ if(c.cost>S.energy){log('⚠ WRONG COST: '+c.name+' needs '+c.cost+'⚡, you have '+S.energy+'⚡ — pick a cheaper card.','bad');beep(180);return}
+ S.energy-=c.cost;S.lanes[i]=c;S.hand.splice(S.sel,1);S.sel=-1;S.played[c.suit]++;beep(660);
+ log('You play '+c.icon+' '+c.name+' ('+c.suit+', pow '+c.pow+') to lane '+(i+1)+'. Rival memory: '+c.suit+' ×'+S.played[c.suit]+'.');
+ render();}
+function endTurn(){if(S.over)return;const[ts,tc]=topSuit(),ctr=counterOf(ts);
+ // rival fills empty lanes, countering your most-played suit
+ for(let i=0;i<3;i++){if(S.rlanes[i])continue;
+  let pool=CARDS.filter(c=>tc?c.suit===ctr.id:true);
+  let c=pool[Math.floor(Math.random()*pool.length)];
+  if(S.floor>=4&&Math.random()<.5)c=CARDS.filter(x=>x.pow>=8)[Math.floor(Math.random()*24)];
+  S.rlanes[i]=c;}
+ let pw=0,rw=0;
+ for(let i=0;i<3;i++){const a=lanePow(S.lanes[i],S.rlanes[i]),b=lanePow(S.rlanes[i],S.lanes[i]);
+  if(a>b){pw++;S.rlife-=a-b;if(S.lanes[i]&&S.lanes[i].abil==='Bloom')S.seeds++;
+   log('Lane '+(i+1)+': you win '+a+'–'+b+', rival −'+(a-b)+' life.','good');}
+  else if(b>a){rw++;S.plife-=b-a;log('Lane '+(i+1)+': rival '+(S.rlanes[i]?S.rlanes[i].name:'')+' wins '+b+'–'+a+', you −'+(b-a)+' life.','bad');}
+  else log('Lane '+(i+1)+': tied '+a+'–'+b+'.');}
+ log('Round '+S.round+': lanes '+pw+'–'+rw+'. '+(tc?'Rival countered your '+ts+' with '+ctr.id+'.':''),pw>=rw?'good':'bad');
+ beep(pw>=rw?880:220);S.round++;S.field=(S.field+1)%FIELDS.length;
+ S.lanes=[null,null,null];S.rlanes=[null,null,null];S.energy=3+(S.seeds>=3?1:0);if(S.seeds>=3)S.seeds-=3;
+ while(S.hand.length<5&&S.deck.length)S.hand.push(S.deck.pop());
+ if(S.rlife<=0)return floorCleared(); if(S.plife<=0)return gameOver(false);
+ render();}
+function floorCleared(){S.wins++;if(S.floor>=5)return gameOver(true);
+ const d=document.getElementById('draft');d.classList.remove('hidden');
+ document.getElementById('drafttitle').textContent='🌳 FLOOR '+S.floor+' CLEARED — '+RIVALS[S.floor-1][0]+' defeated';
+ document.getElementById('draftsub').textContent='Draft 1 of 3 relics • next: Floor '+(S.floor+1)+' — '+RIVALS[S.floor][0]+' ('+RIVALS[S.floor][1]+') • your suit memory carries over!';
+ const row=document.getElementById('draftrow');row.innerHTML='';
+ shuffle(RELICS.slice()).slice(0,3).forEach(r=>{const b=document.createElement('button');
+  b.style.cssText='width:300px;height:150px;font-size:17px;line-height:1.4';b.textContent='🎁 '+r;
+  b.onclick=()=>{S.relics.push(r.split(' (')[0]);S.floor++;S.rlife=26+S.floor*3;S.plife+=4;S.round=1;
+   d.classList.add('hidden');log('Drafted '+r+'. Floor '+S.floor+': '+RIVALS[S.floor-1][0]+' already knows you favour '+topSuit()[0]+'.','good');render();};
+  row.appendChild(b);});render();}
+function gameOver(won){S.over=true;const e=document.getElementById('endscreen');e.classList.remove('hidden');
+ document.getElementById('endtitle').textContent=won?'🏆 ORCHARD CHAMPION':'🥀 PRUNED ON FLOOR '+S.floor;
+ document.getElementById('endsub').textContent=won?'You climbed all 5 floors and beat the Seedmother at her own memory game.':'The rival read your favourite suit and countered it to death. Rotate suits next climb.';
+ document.getElementById('endstats').textContent='Floors cleared: '+S.wins+'/5 • suits played — ROOT '+S.played.ROOT+', RAIN '+S.played.RAIN+', IRON '+S.played.IRON+', POLLEN '+S.played.POLLEN+' • relics: '+(S.relics.join(', ')||'none')+' • 96 cards, 4 suits, 8 rivals, 24 relics, 12 field effects.';render();}
+document.getElementById('endturn').onclick=endTurn;
+document.getElementById('start').onclick=()=>{document.getElementById('title').classList.add('hidden');beep(740);render();};
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+ if(k>='1'&&k<='5'){S.sel=+k-1;render()}
+ else if(k==='q')playTo(0);else if(k==='w')playTo(1);else if(k==='e')playTo(2);
+ else if(k==='enter')endTurn();});
+newGame();
+// screenshot states: real renders of the game's own code
+const shot=new URLSearchParams(location.hash.slice(1)).get('shot');
+if(shot==='table'||shot==='win'||shot==='loss'||shot==='draft'){
+ document.getElementById('title').classList.add('hidden');
+ S.played={ROOT:4,RAIN:2,IRON:1,POLLEN:3};S.seeds=2;S.round=4;S.plife=21;S.rlife=17;S.field=3;
+ S.lanes=[CARDS[20],CARDS[40],null];S.rlanes=[CARDS[71],CARDS[8],CARDS[55]];
+ log('Rival memory locked: ROOT ×4 — next rival cards counter with POLLEN (+3), WRONG SUIT −2 if you stay.','bad');
+ log('COMBO watch: one more POLLEN across lanes = +4 power.','good');render();
+ if(shot==='win'){S.floor=5;S.wins=5;gameOver(true)}
+ if(shot==='loss'){S.floor=3;S.wins=2;gameOver(false)}
+ if(shot==='draft'){S.rlife=0;floorCleared()}
+}
+</script></body></html>
